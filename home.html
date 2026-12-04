@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find inspiration for what to cook with CookMate AI.">
+  <title>CookMate AI &#8212; Cooking Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><script>document.documentElement.classList.add('auth-pending');</script><script src="js/home.js" defer></script><script type="module" src="js/auth-guard.js"></script>
+</head>
+<body data-auth-page="protected">
+  <header class="site-header"><nav class="nav-wrap" aria-label="Main navigation"><a class="brand" href="home.html" aria-label="CookMate AI home"><img class="brand-logo" src="assets/images/cookmate-mark.svg" alt=""><span class="brand-name">CookMate <span>AI</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">&#9776;</button><div class="nav-links" id="site-nav"><a class="current" href="home.html">Home</a><a href="contact.html">Contact</a><a id="nav-auth-link" href="index.html">Log in</a></div></nav></header>
+  <main>
+    <section class="hero container"><div class="hero-copy"><span class="eyebrow"><span class="eyebrow-dot"></span> YOUR EVERYDAY COOKING COMPANION</span><h1>What would you<br class="desktop-break"> like to cook <em>today?</em></h1><p>Tell us what you&#39;re craving. We&#39;ll help you find a little inspiration for your kitchen.</p><form class="dish-search" id="recipe-form"><label class="visually-hidden" for="dish">What do you want to cook?</label><span class="search-icon" aria-hidden="true">&#8981;</span><input id="dish" name="dish" type="search" placeholder="Try &#34;creamy tomato pasta&#34;" required><button class="button button-primary" type="submit">Generate recipe <span aria-hidden="true">&#8594;</span></button></form><p id="recipe-message" class="form-message" aria-live="polite"></p><div class="suggestions"><span class="suggestion-prompt">Need an idea?</span><div class="suggestion-chips"><button type="button" data-suggestion="Roasted veggie bowl">Roasted veggie bowl</button><button type="button" data-suggestion="Lemon chicken">Lemon chicken</button><button type="button" data-suggestion="Mushroom pasta">Mushroom pasta</button></div></div></div><div class="hero-image" role="img" aria-label="Freshly prepared colorful meal"><span class="image-caption">A fresh start, one meal at a time</span></div></section>
+    <section class="workspace container" aria-label="Recipe workspace">
+      <div class="section-heading"><div><span class="eyebrow">YOUR COOKING WORKSPACE</span><h2>Room for something delicious.</h2></div></div>
+      <article class="content-card recipe-result-card" id="recipe-result" aria-live="polite">
+        <div class="dish-preview" id="image-result">
+          <div class="dish-empty" id="image-empty"><span class="dish-empty-icon" aria-hidden="true">&#127859;</span><p>Your dish will appear here</p></div>
+          <img id="generated-image" alt="" hidden>
+          <p id="image-message" class="image-message" aria-live="polite"></p>
+          <a id="image-download" class="text-link" hidden download="cookmate-dish.png">Download image <span aria-hidden="true">&#8595;</span></a>
+          <button class="button button-primary image-retry" id="image-retry" type="button" hidden>Retry image generation</button>
+        </div>
+        <div class="recipe-panel">
+          <div id="recipe-empty-state" class="recipe-state">
+            <h3>Your recipe</h3><div class="recipe-meta skeleton-meta"><span></span><span></span><span></span></div><h4>Ingredients</h4><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div><h4>Steps</h4><div class="skeleton-line"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div>
+          </div>
+          <div id="recipe-loading-state" class="recipe-state" hidden><p class="loading-label">Cooking up your recipe&#8230;</p><h3 class="skeleton-line skeleton-title"></h3><div class="recipe-meta skeleton-meta"><span></span><span></span><span></span></div><h4>Ingredients</h4><div class="skeleton-line"></div><div class="skeleton-line"></div><h4>Steps</h4><div class="skeleton-line"></div><div class="skeleton-line"></div></div>
+          <div id="recipe-error-state" class="recipe-state recipe-error" hidden><h3>We couldn&#39;t make that recipe.</h3><p id="recipe-error-message"></p><button id="recipe-retry" class="button button-primary" type="button">Retry</button></div>
+          <div id="recipe-content" hidden></div>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand" href="home.html" aria-label="CookMate AI home"><img class="brand-logo" src="assets/images/cookmate-mark.svg" alt=""><span class="brand-name">CookMate <span>AI</span></span></a><nav class="footer-nav" aria-label="Footer navigation"><a href="home.html">Home</a><a href="contact.html">Contact</a></nav><small class="copyright">&#169; 2026 CookMate AI. All rights reserved.</small></div></footer>
+</body>
+</html>
